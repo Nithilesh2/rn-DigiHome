@@ -1,11 +1,10 @@
 import { Stack } from "expo-router";
-import { Text, View } from "react-native";
 
 const _layout = () => {
   return (
     <Stack>
-        <Stack.Screen name="index" options={{ headerShown: false }} />
-      </Stack>
+      <Stack.Screen name="index" options={{ headerShown: false }} />
+    </Stack>
   )
 }
 

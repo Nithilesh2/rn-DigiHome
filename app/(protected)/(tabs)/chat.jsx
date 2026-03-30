@@ -1,5 +1,4 @@
-import { StyleSheet, Text, View } from 'react-native'
-import React from 'react'
+import { Text, View } from "react-native";
 
 const chat = () => {
   return (
@@ -10,5 +9,3 @@ const chat = () => {
 }
 
 export default chat
-
-const styles = StyleSheet.create({})
