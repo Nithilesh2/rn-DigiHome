@@ -1,13 +1,24 @@
 import { StyleSheet, Text, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
-const maps = () => {
+const Maps = () => {
   return (
-    <View>
-      <Text>maps</Text>
-    </View>
+    <SafeAreaView style={styles.safe} edges={["top"]}>
+      <View>
+        <Text style={styles.text}>Maps</Text>
+      </View>
+    </SafeAreaView>
   )
 }
 
-export default maps
+export default Maps
 
-const styles = StyleSheet.create({})
+const styles = StyleSheet.create({
+  safe: {
+    flex: 1,
+    backgroundColor: "#0F1A10",
+  },
+  text: {
+    color: "white",
+  },
+})

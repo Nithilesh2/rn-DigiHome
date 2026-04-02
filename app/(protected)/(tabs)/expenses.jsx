@@ -1,14 +1,24 @@
-import { StyleSheet, Text, View } from 'react-native'
-import React from 'react'
+import { StyleSheet, Text, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
-const expenses = () => {
+const Expenses = () => {
   return (
-    <View>
-      <Text>expenses</Text>
-    </View>
+    <SafeAreaView style={styles.safe} edges={["top"]}>
+      <View>
+        <Text style={styles.text}>Expenses</Text>
+      </View>
+    </SafeAreaView>
   )
 }
 
-export default expenses
+export default Expenses
 
-const styles = StyleSheet.create({})
+const styles = StyleSheet.create({
+  safe: {
+    flex: 1,
+    backgroundColor: "#0F1A10",
+  },
+  text: {
+    color: "white",
+  },
+})

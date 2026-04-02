@@ -1,16 +1,16 @@
-import React, { useEffect } from "react"
-import { View, Text, Pressable, StyleSheet, Dimensions } from "react-native"
 import { useRouter, useSegments } from "expo-router"
-import { useSafeAreaInsets } from "react-native-safe-area-context"
+import { useEffect } from "react"
+import { Dimensions, Pressable, StyleSheet, Text, View } from "react-native"
 import Animated, {
-  useSharedValue,
   useAnimatedStyle,
+  useSharedValue,
   withSpring,
   withTiming,
 } from "react-native-reanimated"
+import { useSafeAreaInsets } from "react-native-safe-area-context"
 
-import Dashboard from "@/assets/icons/Dashboard"
 import Chat from "@/assets/icons/Chat"
+import Dashboard from "@/assets/icons/Dashboard"
 import Expense from "@/assets/icons/Expense"
 import Maps from "@/assets/icons/Maps"
 import Settings from "@/assets/icons/Settings"
@@ -25,14 +25,16 @@ export default function CustomTabBar() {
   const currentRoute = segments[segments.length - 1]
 
   const tabs = [
-    { name: "dashboard", label: "Home", icon: Dashboard, color: "#14B8A6" },
-    { name: "chat", label: "Chat", icon: Chat, color: "#3B82F6" },
-    { name: "expenses", label: "Expenses", icon: Expense, color: "#EF4444" },
-    { name: "maps", label: "Maps", icon: Maps, color: "#10B981" },
-    { name: "settings", label: "Settings", icon: Settings, color: "#6B7280" },
+    { name: "dashboard", label: "Home", icon: Dashboard },
+    { name: "chat", label: "Chat", icon: Chat },
+    { name: "expenses", label: "Expenses", icon: Expense },
+    { name: "maps", label: "Maps", icon: Maps },
+    { name: "settings", label: "Settings", icon: Settings },
   ]
 
-  const tabBarWidth = width - 40
+  const ACTIVE_BG = "#2E7D32"
+
+  const tabBarWidth = width - 30
   const tabWidth = tabBarWidth / 5
 
   const translateX = useSharedValue(0)
@@ -50,9 +52,6 @@ export default function CustomTabBar() {
     transform: [{ translateX: translateX.value + 5 }],
   }))
 
-  const activeTab = tabs.find((t) => t.name === currentRoute)
-  const activeColor = activeTab?.color || "#007AFF"
-
   return (
     <View
       style={[
@@ -67,8 +66,8 @@ export default function CustomTabBar() {
         style={[
           styles.indicator,
           {
-            width: tabWidth - 5,
-            backgroundColor: activeColor,
+            width: tabWidth - 2,
+            backgroundColor: ACTIVE_BG,
           },
           indicatorStyle,
         ]}
@@ -104,6 +103,11 @@ function TabItem({ tab, focused, Icon, onPress, color }) {
     transform: [{ scale: scale.value }],
   }))
 
+  const ACTIVE_COLOR = "#ffffff"
+  // const INACTIVE_COLOR = "#94A3B8"
+  const INACTIVE_COLOR = "#3e4247"
+  // const INACTIVE_COLOR = "#ffffff"
+
   return (
     <Pressable
       style={styles.tab}
@@ -119,11 +123,17 @@ function TabItem({ tab, focused, Icon, onPress, color }) {
         <Icon
           width={22}
           height={22}
-          color={focused ? "#fff" : color}
-          fill={focused ? "#fff" : "none"}
+          color={focused ? ACTIVE_COLOR : INACTIVE_COLOR}
+          fill={focused ? "#ffffff00" : "none"}
+          stroke={1.35}
         />
 
-        <Text style={[styles.label, { color: focused ? "#fff" : color }]}>
+        <Text
+          style={[
+            styles.label,
+            { color: focused ? ACTIVE_COLOR : INACTIVE_COLOR },
+          ]}
+        >
           {tab.label}
         </Text>
       </Animated.View>
@@ -138,10 +148,10 @@ const styles = StyleSheet.create({
     height: 65,
     flexDirection: "row",
     borderRadius: 40,
-    backgroundColor: "#fff",
-    elevation: 10,
+    backgroundColor: "rgba(255, 255, 255, 0.8)",
+    // elevation: 10,
     shadowColor: "#000",
-    shadowOpacity: 0.25,
+    shadowOpacity: 0.15,
     shadowRadius: 8,
     overflow: "hidden",
   },
